@@ -19,7 +19,7 @@
 
 ## 3. Архитектура (draw.io безальтернативно)
 
-![Архитектура CDC — SCD Type 2 — Lakehouse](architecture.png)
+![Архитектура CDC — SCD Type 2 — Lakehouse](architecture.drawio.png)
 
 Исходник: [architecture.drawio](architecture.drawio).
 
