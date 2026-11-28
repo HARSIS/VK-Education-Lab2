@@ -1,0 +1,4 @@
+YAML parsed with PyYAML: 13 services; service dependencies and mounted file paths verified.
+JSON parsed; Python AST parsed; draw.io XML parsed and edge endpoints checked.
+Bash script syntax checked with bash -n.
+Docker CLI absent; no image pulls, Compose runtime validation or integration tests performed.

@@ -1,0 +1,15 @@
+test_clock_backwards_rejected (test_scd.ScdTests.test_clock_backwards_rejected) ... ok
+test_delete_closes_without_new_version (test_scd.ScdTests.test_delete_closes_without_new_version) ... ok
+test_duplicate_transport_and_source (test_scd.ScdTests.test_duplicate_transport_and_source) ... ok
+test_equal_timestamp (test_scd.ScdTests.test_equal_timestamp) ... ok
+test_noop (test_scd.ScdTests.test_noop) ... ok
+test_reinsert_after_delete (test_scd.ScdTests.test_reinsert_after_delete) ... ok
+test_same_lsn_different_transaction_order (test_scd.ScdTests.test_same_lsn_different_transaction_order) ... ok
+test_snapshot_and_three_updates (test_scd.ScdTests.test_snapshot_and_three_updates) ... ok
+test_tombstone (test_scd.ScdTests.test_tombstone) ... ok
+test_utc_timestamp (test_scd.ScdTests.test_utc_timestamp) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK

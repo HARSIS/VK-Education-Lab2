@@ -1,0 +1,20 @@
+{
+  "warehouse-name": "robots",
+  "project-id": "00000000-0000-0000-0000-000000000000",
+  "storage-profile": {
+    "type": "s3",
+    "bucket": "robot-lake",
+    "key-prefix": "warehouse",
+    "region": "local-01",
+    "endpoint": "http://minio:9000",
+    "path-style-access": true,
+    "flavor": "minio",
+    "sts-enabled": true
+  },
+  "storage-credential": {
+    "type": "s3",
+    "credential-type": "access-key",
+    "aws-access-key-id": "minio-lab",
+    "aws-secret-access-key": "minio-lab-password"
+  }
+}

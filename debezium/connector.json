@@ -1,0 +1,22 @@
+{
+  "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+  "tasks.max": "1",
+  "database.hostname": "postgres",
+  "database.port": "5432",
+  "database.user": "factory",
+  "database.password": "factory_lab",
+  "database.dbname": "factory",
+  "topic.prefix": "factory",
+  "plugin.name": "pgoutput",
+  "slot.name": "robots_slot",
+  "publication.name": "robots_pub",
+  "publication.autocreate.mode": "disabled",
+  "table.include.list": "public.robots",
+  "snapshot.mode": "initial",
+  "tombstones.on.delete": "true",
+  "provide.transaction.metadata": "true",
+  "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+  "key.converter.schemas.enable": "false",
+  "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+  "value.converter.schemas.enable": "false"
+}

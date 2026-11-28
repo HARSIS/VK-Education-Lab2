@@ -1,0 +1,198 @@
+PS C:\Users\3\Documents\000001\practice2-robots> powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\demo.ps1
+[+] up 14/14
+ ✔ Container robots-cdc-kafka-1          Healthy                                                                                                          1.0s
+ ✔ Container robots-cdc-postgres-1       Healthy                                                                                                          0.0s
+ ✔ Container robots-cdc-lakekeeper-1     Healthy                                                                                                          1.3s
+ ✔ Container robots-cdc-spark-1          Running                                                                                                          0.0s
+ ✔ Container robots-cdc-minio-1          Running                                                                                                          0.0s
+ ✔ Container robots-cdc-connect-1        Running                                                                                                          0.0s
+ ✔ Container robots-cdc-catalog-db-1     Healthy                                                                                                          0.0s
+ ✔ Container robots-cdc-trino-1          Running                                                                                                          0.0s
+ ✔ Container robots-cdc-kafka-init-1     Exited                                                                                                           1.0s
+ ✔ Container robots-cdc-minio-init-1     Exited                                                                                                           0.7s
+ ✔ Container robots-cdc-migrate-1        Exited                                                                                                           1.3s
+ ✔ Container robots-cdc-topic-init-1     Exited                                                                                                           2.7s
+ ✔ Container robots-cdc-warehouse-init-1 Exited                                                                                                           0.8s
+ ✔ Container robots-cdc-connector-init-1 Exited                                                                                                           3.7s
+Initial history ready. Applying the PostgreSQL demo once.
+UPDATE 1
+ pg_sleep
+----------
+
+(1 row)
+
+UPDATE 1
+ pg_sleep
+----------
+
+(1 row)
+
+UPDATE 1
+ pg_sleep
+----------
+
+(1 row)
+
+INSERT 0 1
+ pg_sleep
+----------
+
+(1 row)
+
+DELETE 1
+ robot_id |    model    | workshop | responsible |   status
+----------+-------------+----------+-------------+-------------
+        1 | KUKA KR 6   | Цех 2    | Сидоров     | maintenance
+        2 | ABB IRB 120 | Цех 2    | Петров      | idle
+(2 rows)
+
+Waiting for Iceberg history: expected 6; result='2'; Trino exit=0
+NAME                          IMAGE                                           COMMAND                   SERVICE          CREATED         STATUS                      PORTS
+robots-cdc-catalog-db-1       postgres:16.8                                   "docker-entrypoint.s…"    catalog-db       2 minutes ago   Up 2 minutes (healthy)      5432/tcp
+robots-cdc-connect-1          quay.io/debezium/connect:3.0                    "/docker-entrypoint.…"    connect          2 minutes ago   Up 2 minutes                127.0.0.1:8083->8083/tcp
+robots-cdc-connector-init-1   python:3.12-alpine                              "python /app/bootstr…"    connector-init   2 minutes ago   Exited (0) 20 seconds ago
+robots-cdc-kafka-1            apache/kafka:3.9.0                              "/__cacert_entrypoin…"    kafka            3 minutes ago   Up 3 minutes (healthy)      9092/tcp
+robots-cdc-kafka-init-1       apache/kafka:3.9.0                              "/bin/sh -ec 'chown …"    kafka-init       3 minutes ago   Exited (0) 27 seconds ago
+robots-cdc-lakekeeper-1       quay.io/lakekeeper/catalog:v0.9.4               "/home/nonroot/lakek…"    lakekeeper       2 minutes ago   Up 2 minutes (healthy)      127.0.0.1:8181->8181/tcp
+robots-cdc-migrate-1          quay.io/lakekeeper/catalog:v0.9.4               "/home/nonroot/lakek…"    migrate          2 minutes ago   Exited (0) 26 seconds ago
+robots-cdc-minio-1            coollabsio/minio:RELEASE.2025-10-15T17-29-55Z   "/usr/bin/docker-ent…"    minio            2 minutes ago   Up 2 minutes                127.0.0.1:9000-9001->9000-9001/tcp
+robots-cdc-minio-init-1       coollabsio/minio:RELEASE.2025-10-15T17-29-55Z   "/bin/sh -ec 'i=0\nwh…"   minio-init       2 minutes ago   Exited (0) 27 seconds ago
+robots-cdc-postgres-1         postgres:16.8                                   "docker-entrypoint.s…"    postgres         2 minutes ago   Up 2 minutes (healthy)      127.0.0.1:5433->5432/tcp
+robots-cdc-spark-1            apache/spark:3.5.5-java17-python3               "/opt/spark/bin/spar…"    spark            2 minutes ago   Up About a minute    
+robots-cdc-topic-init-1       apache/kafka:3.9.0                              "/opt/kafka/bin/kafk…"    topic-init       2 minutes ago   Exited (0) 24 seconds ago
+robots-cdc-trino-1            trinodb/trino:477                               "/usr/lib/trino/bin/…"    trino            2 minutes ago   Up 2 minutes (healthy)      127.0.0.1:8080->8080/tcp
+robots-cdc-warehouse-init-1   python:3.12-alpine                              "python /app/bootstr…"    warehouse-init   2 minutes ago   Exited (0) 25 seconds ago
+CONTAINER ID   IMAGE                                           COMMAND                  CREATED         STATUS                   PORTS                                NAMES
+3ff6b4b366d2   apache/spark:3.5.5-java17-python3               "/opt/spark/bin/spar…"   2 minutes ago   Up About a minute                                             robots-cdc-spark-1
+becbe03d5a47   trinodb/trino:477                               "/usr/lib/trino/bin/…"   2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8080->8080/tcp             robots-cdc-trino-1
+f080db2521d7   quay.io/lakekeeper/catalog:v0.9.4               "/home/nonroot/lakek…"   2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8181->8181/tcp             robots-cdc-lakekeeper-1
+5581e726ed0c   quay.io/debezium/connect:3.0                    "/docker-entrypoint.…"   2 minutes ago   Up 2 minutes             127.0.0.1:8083->8083/tcp             robots-cdc-connect-1
+0e04d1848e36   postgres:16.8                                   "docker-entrypoint.s…"   2 minutes ago   Up 2 minutes (healthy)   5432/tcp                             robots-cdc-catalog-db-1
+b354dcbb8ba5   postgres:16.8                                   "docker-entrypoint.s…"   2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:5433->5432/tcp             robots-cdc-postgres-1
+a146505d2bf5   coollabsio/minio:RELEASE.2025-10-15T17-29-55Z   "/usr/bin/docker-ent…"   2 minutes ago   Up 2 minutes             127.0.0.1:9000-9001->9000-9001/tcp   robots-cdc-minio-1
+7a428ceec584   apache/kafka:3.9.0                              "/__cacert_entrypoin…"   3 minutes ago   Up 3 minutes (healthy)   9092/tcp                             robots-cdc-kafka-1
+spark-1  | 26/11/28 15:50:18 INFO Utils: Copying /state/ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+spark-1  | 26/11/28 15:50:18 INFO SparkContext: Added file file:///state/ivy/jars/commons-logging_commons-logging-1.1.3.jar at file:///state/ivy/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: Copying /state/ivy/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/commons-logging_commons-logging-1.1.3.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Starting executor ID driver on host 3ff6b4b366d2
+spark-1  | 26/11/28 15:50:18 INFO Executor: OS info Linux, 6.18.54.1-microsoft-standard-WSL2, amd64
+spark-1  | 26/11/28 15:50:18 INFO Executor: Java version 17.0.14
+spark-1  | 26/11/28 15:50:18 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+spark-1  | 26/11/28 15:50:18 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@3e1d6794 for default.
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.5.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.5.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.5.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.commons_commons-pool2-2.11.1.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/com.google.code.findbugs_jsr305-3.0.0.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.xerial.snappy_snappy-java-1.1.10.5.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.lz4_lz4-java-1.8.0.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.lz4_lz4-java-1.8.0.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.kafka_kafka-clients-3.4.1.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.5.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.5.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.5.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.slf4j_slf4j-api-2.0.7.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.slf4j_slf4j-api-2.0.7.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/commons-logging_commons-logging-1.1.3.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/commons-logging_commons-logging-1.1.3.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching file:///state/ivy/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: /state/ivy/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO TransportClientFactory: Successfully created connection to 3ff6b4b366d2/172.18.0.6:33519 after 32 ms (0 ms spent in bootstraps)
+spark-1  | 26/11/28 15:50:18 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp2471201432399770273.tmp
+spark-1  | 26/11/28 15:50:18 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp2471201432399770273.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.commons_commons-pool2-2.11.1.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.commons_commons-pool2-2.11.1.jar to class loader default
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp16637792826212555111.tmp
+spark-1  | 26/11/28 15:50:18 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp16637792826212555111.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.lz4_lz4-java-1.8.0.jar
+spark-1  | 26/11/28 15:50:18 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.lz4_lz4-java-1.8.0.jar to class loader default
+spark-1  | 26/11/28 15:50:18 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:18 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp6705579590348027043.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp6705579590348027043.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.iceberg_iceberg-aws-bundle-1.8.1.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:19 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp2943166183003237315.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp2943166183003237315.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.xerial.snappy_snappy-java-1.1.10.5.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.xerial.snappy_snappy-java-1.1.10.5.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.5.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:19 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.5.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp9574284545605314974.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp9574284545605314974.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.5.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.5.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:19 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp7919874505489921762.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp7919874505489921762.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/commons-logging_commons-logging-1.1.3.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/commons-logging_commons-logging-1.1.3.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:19 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp9079824895407381882.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp9079824895407381882.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/com.google.code.findbugs_jsr305-3.0.0.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/com.google.code.findbugs_jsr305-3.0.0.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:19 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp4104964098322569902.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp4104964098322569902.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.slf4j_slf4j-api-2.0.7.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.slf4j_slf4j-api-2.0.7.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:19 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp18226952247918590904.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp18226952247918590904.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.kafka_kafka-clients-3.4.1.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.kafka_kafka-clients-3.4.1.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:19 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp15987773291657241682.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp15987773291657241682.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.iceberg_iceberg-spark-runtime-3.5_2.12-1.8.1.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:19 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp11598614687583550962.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp11598614687583550962.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.5.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:19 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.5.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp7039004893045944532.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp7039004893045944532.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.5.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.5.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Executor: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1795881016650
+spark-1  | 26/11/28 15:50:19 INFO Utils: Fetching spark://3ff6b4b366d2:33519/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp11149750217174072120.tmp
+spark-1  | 26/11/28 15:50:19 INFO Utils: /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/fetchFileTemp11149750217174072120.tmp has been previously copied to /tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+spark-1  | 26/11/28 15:50:19 INFO Executor: Adding file:/tmp/spark-7008df8e-747b-48de-9e2a-a13ea4f024d7/userFiles-0e10d85c-756c-4f30-a5bb-4bb3ecc9398d/org.apache.hadoop_hadoop-client-api-3.3.4.jar to class loader default
+spark-1  | 26/11/28 15:50:19 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33545.
+spark-1  | 26/11/28 15:50:19 INFO NettyBlockTransferService: Server created on 3ff6b4b366d2:33545
+spark-1  | 26/11/28 15:50:19 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+spark-1  | 26/11/28 15:50:19 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 3ff6b4b366d2, 33545, None)
+spark-1  | 26/11/28 15:50:19 INFO BlockManagerMasterEndpoint: Registering block manager 3ff6b4b366d2:33545 with 1048.8 MiB RAM, BlockManagerId(driver, 3ff6b4b366d2, 33545, None)
+spark-1  | 26/11/28 15:50:19 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 3ff6b4b366d2, 33545, None)
+spark-1  | 26/11/28 15:50:19 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 3ff6b4b366d2, 33545, None)
+spark-1  | 26/11/28 15:50:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+spark-1  | CDC STREAM STARTED
+spark-1  | 26/11/28 15:50:25 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+spark-1  | BATCH 0: CDC=2, keys=[1, 2], history_versions=2
+spark-1  | 26/11/28 15:50:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 11242 milliseconds
+spark-1  | BATCH 1: CDC=5, keys=[1, 3], history_versions=5
+Nov 28, 2026 3:51:41 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+"1","r","2026-11-28 15:49:41.430496 UTC","0","Цех 1","Иванов","working"
+"2","r","2026-11-28 15:49:41.430496 UTC","1","Цех 2","Петров","idle"
+"1","u","2026-11-28 15:51:24.504257 UTC","2","Цех 2","Иванов","working"
+"1","u","2026-11-28 15:51:25.508677 UTC","3","Цех 2","Сидоров","working"
+"1","u","2026-11-28 15:51:26.512124 UTC","4","Цех 2","Сидоров","maintenance"
+"3","c","2026-11-28 15:51:27.515427 UTC","5","Цех 3","Орлов","idle"
+"3","d","2026-11-28 15:51:28.519165 UTC","6","Цех 3","Орлов","idle"
+"1","KUKA KR 6","Цех 1","Иванов","working","2026-11-28 15:49:41.430496 UTC","2026-11-28 15:51:24.504257 UTC","false"
+"1","KUKA KR 6","Цех 2","Иванов","working","2026-11-28 15:51:24.504257 UTC","2026-11-28 15:51:25.508677 UTC","false"
+"1","KUKA KR 6","Цех 2","Сидоров","working","2026-11-28 15:51:25.508677 UTC","2026-11-28 15:51:26.512124 UTC","false"
+"1","KUKA KR 6","Цех 2","Сидоров","maintenance","2026-11-28 15:51:26.512124 UTC","","true"
+"2","ABB IRB 120","Цех 2","Петров","idle","2026-11-28 15:49:41.430496 UTC","","true"
+"3","FANUC R-2000","Цех 3","Орлов","idle","2026-11-28 15:51:27.515427 UTC","2026-11-28 15:51:28.519165 UTC","false"
+"1","Цех 2","Сидоров","maintenance"
+"2","Цех 2","Петров","idle"
+"1","maintenance","17"
+"1","working","105"
+"2","idle","123"
+"3","idle","1"
+Nov 28, 2026 3:51:46 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+"true","true","true","true","false","true"
+Check that all six verification columns are true.
